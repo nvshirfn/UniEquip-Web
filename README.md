@@ -53,5 +53,5 @@ This project emphasizes **software engineering design principles**, including:
 ## 🛠️ Tech Stack
 
 - **Frontend:** HTML / CSS / JavaScript  
-- **Backend:** (Add if applicable, e.g., PHP / Node.js)  
+- **Backend:** PHP / Node.js 
 - **Database:** MySQL  
