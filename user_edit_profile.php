@@ -416,6 +416,42 @@ if ($result->num_rows === 1) {
         .modal-btn-confirm:hover {
             background-color: #dc2626;
         }
+
+        .form-select-custom {
+            width: 100%;
+            padding: 12px 16px;
+            border: 2px solid #e5e7eb;
+            border-radius: 12px;
+            font-size: 1rem;
+            font-weight: 400;
+            background: white;
+            color: #374151;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+        }
+
+        .form-select-custom:hover {
+            border-color: #d1d5db;
+        }
+
+        .form-select-custom:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 4px rgba(102, 126, 234, 0.1);
+            background: white;
+        }
+
+        .form-select-custom option {
+            background: white;
+            color: #374151;
+            padding: 8px;
+        }
+
+        .form-select-custom option:checked {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+        }
     </style>
 </head>
 <body>
@@ -608,13 +644,12 @@ if ($result->num_rows === 1) {
                                 </div>
                                 <div class="flex-grow-1">
                                     <label class="field-label" for="course_code">Course Code *</label>
-                                    <input type="text" 
-                                           id="course_code" 
-                                           name="course_code" 
-                                           class="form-control-custom w-100" 
-                                           value="<?php echo strtoupper(htmlspecialchars($student['course_code'])); ?>" 
-                                           required
-                                           placeholder="Enter your course code">
+                                    <select id="course_code" 
+                                            name="course_code" 
+                                            class="form-select-custom w-100" 
+                                            required>
+                                        <option value="">-- Select Faculty First --</option>
+                                    </select>
                                 </div>
                             </div>
 
@@ -625,13 +660,16 @@ if ($result->num_rows === 1) {
                                 </div>
                                 <div class="flex-grow-1">
                                     <label class="field-label" for="faculty">Faculty *</label>
-                                    <input type="text" 
-                                           id="faculty" 
-                                           name="faculty" 
-                                           class="form-control-custom w-100" 
-                                           value="<?php echo strtoupper(htmlspecialchars($student['faculty'])); ?>" 
-                                           required
-                                           placeholder="Enter your faculty">
+                                    <select id="faculty" 
+                                            name="faculty" 
+                                            class="form-select-custom w-100" 
+                                            required 
+                                            onchange="updateCourseCodes()">
+                                        <option value="">-- Select Faculty --</option>
+                                        <option value="FSKM" <?php echo ($student['faculty'] === 'FSKM') ? 'selected' : ''; ?>>FSKM</option>
+                                        <option value="FSG" <?php echo ($student['faculty'] === 'FSG') ? 'selected' : ''; ?>>FSG</option>
+                                        <option value="FP" <?php echo ($student['faculty'] === 'FP') ? 'selected' : ''; ?>>FP</option>
+                                    </select>
                                 </div>
                             </div>
                         </div>
@@ -721,6 +759,38 @@ if ($result->num_rows === 1) {
 
     <!-- Custom JavaScript -->
     <script>
+        // Course update function based on faculty selection
+        function updateCourseCodes() {
+            const faculty = document.getElementById("faculty").value;
+            const courseSelect = document.getElementById("course_code");
+            const currentCourse = "<?php echo htmlspecialchars($student['course_code']); ?>";
+
+            const courseOptions = {
+                FSKM: ["CS110", "CS111", "CS112", "CS143", "CS230"],
+                FSG: ["AS120"],
+                FP: ["AC120", "AC110"]
+            };
+
+            courseSelect.innerHTML = "";
+
+            if (courseOptions[faculty]) {
+                courseOptions[faculty].forEach(code => {
+                    const option = document.createElement("option");
+                    option.value = code;
+                    option.text = code.toUpperCase();
+                    if (code.toUpperCase() === currentCourse.toUpperCase()) {
+                        option.selected = true;
+                    }
+                    courseSelect.appendChild(option);
+                });
+            } else {
+                const option = document.createElement("option");
+                option.value = "";
+                option.text = "Select Faculty First";
+                courseSelect.appendChild(option);
+            }
+        }
+
         function togglePassword() {
             const passwordField = document.getElementById('stud_pass');
             const toggleIcon = document.getElementById('toggleIcon');
@@ -754,8 +824,11 @@ if ($result->num_rows === 1) {
         
         // Form validation and enhancement
         document.addEventListener('DOMContentLoaded', function() {
+            // Initialize course codes on page load
+            updateCourseCodes();
+
             const form = document.querySelector('form[action="user_update_profile.php"]');
-            const inputs = document.querySelectorAll('.form-control-custom');
+            const inputs = document.querySelectorAll('.form-control-custom, .form-select-custom');
             
             // Add focus effects
             inputs.forEach(input => {
