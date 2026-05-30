@@ -422,7 +422,7 @@ if (isset($_POST["submit"])) {
         <div class="registration-card loading">
             <div class="header-section">
                 <div class="logo-container">
-                    <img src="uploads/uitm_logo.png" alt="UiTM Logo" class="uitm-logo">
+                    <img src="uitm.png" alt="UiTM Logo" class="uitm-logo">
                 </div>
                 <h2 class="page-title">Student Registration</h2>
                 <p class="page-subtitle">Create your student account to book equipment for events</p>

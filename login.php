@@ -608,7 +608,7 @@ if (isset($_POST["submit"])) {
         <div class="login-card loading">
             <div class="header-section">
                 <div class="logo-container">
-                    <img src="uploads/uitm_logo.png" alt="UiTM Logo" class="uitm-logo">
+                    <img src="uitm.png" alt="UiTM Logo" class="uitm-logo">
                 </div>
                 <h2 class="page-title">Welcome Back</h2>
                 <p class="page-subtitle">Sign in to access your UniEquip account</p>

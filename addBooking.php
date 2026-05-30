@@ -608,7 +608,7 @@ if ($result) {
         <div class="container">
             <a class="navbar-brand modern-brand" href="#">
                 <div class="brand-logo">
-                    <img src="uploads/uitm_logo.png" alt="UiTM Logo" class="logo-img">
+                    <img src="uitm.png" alt="UiTM Logo" class="logo-img">
                 </div>
                 <span class="brand-text">UniEquip</span>
             </a>
