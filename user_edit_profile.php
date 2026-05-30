@@ -637,22 +637,6 @@ if ($result->num_rows === 1) {
                                 </div>
                             </div>
 
-                            <!-- Course Code -->
-                            <div class="form-field">
-                                <div class="field-icon">
-                                    <i class="fas fa-graduation-cap"></i>
-                                </div>
-                                <div class="flex-grow-1">
-                                    <label class="field-label" for="course_code">Course Code *</label>
-                                    <select id="course_code" 
-                                            name="course_code" 
-                                            class="form-select-custom w-100" 
-                                            required>
-                                        <option value="">-- Select Faculty First --</option>
-                                    </select>
-                                </div>
-                            </div>
-
                             <!-- Faculty -->
                             <div class="form-field">
                                 <div class="field-icon">
@@ -669,6 +653,22 @@ if ($result->num_rows === 1) {
                                         <option value="FSKM" <?php echo ($student['faculty'] === 'FSKM') ? 'selected' : ''; ?>>FSKM</option>
                                         <option value="FSG" <?php echo ($student['faculty'] === 'FSG') ? 'selected' : ''; ?>>FSG</option>
                                         <option value="FP" <?php echo ($student['faculty'] === 'FP') ? 'selected' : ''; ?>>FP</option>
+                                    </select>
+                                </div>
+                            </div>
+
+                            <!-- Course Code -->
+                            <div class="form-field">
+                                <div class="field-icon">
+                                    <i class="fas fa-graduation-cap"></i>
+                                </div>
+                                <div class="flex-grow-1">
+                                    <label class="field-label" for="course_code">Course Code *</label>
+                                    <select id="course_code" 
+                                            name="course_code" 
+                                            class="form-select-custom w-100" 
+                                            required>
+                                        <option value="">-- Select Faculty First --</option>
                                     </select>
                                 </div>
                             </div>

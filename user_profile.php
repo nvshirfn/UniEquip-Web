@@ -550,22 +550,22 @@ if ($result->num_rows === 1) {
 
                         <div class="form-field">
                             <div class="field-icon">
-                                <i class="fas fa-graduation-cap"></i>
-                            </div>
-                            <div class="flex-grow-1">
-                                <div class="field-label">Course Code</div>
-                                <div class="field-value"><?php echo strtoupper(htmlspecialchars($student['course_code'])); ?></div>
-                            </div>
-                        </div>
-
-                        <div class="form-field">
-                            <div class="field-icon">
                                 <i class="fas fa-university"></i>
                             </div>
                             <div class="flex-grow-1">
                                 <div class="field-label">Faculty</div>
                                 <div class="field-value"><?php echo strtoupper(htmlspecialchars($student['faculty'])); ?></div>
 
+                            </div>
+                        </div>
+
+                        <div class="form-field">
+                            <div class="field-icon">
+                                <i class="fas fa-graduation-cap"></i>
+                            </div>
+                            <div class="flex-grow-1">
+                                <div class="field-label">Course Code</div>
+                                <div class="field-value"><?php echo strtoupper(htmlspecialchars($student['course_code'])); ?></div>
                             </div>
                         </div>
                     </div>
