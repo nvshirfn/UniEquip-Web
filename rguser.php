@@ -21,28 +21,35 @@ if (isset($_POST["submit"])) {
         exit;
     }
 
-    $check = mysqli_query($connect, "SELECT * FROM user WHERE stud_num = '$student_number'");
+    $stmt = $connect->prepare("SELECT * FROM user WHERE stud_num = ?");
+    $stmt->bind_param("s", $student_number);
+    $stmt->execute();
+    $check = $stmt->get_result();
 
     if (!$check) {
-        echo "<script>alert('Query error: " . mysqli_error($connect) . "'); window.history.back();</script>";
+        echo "<script>alert('Query error: " . $connect->error . "'); window.history.back();</script>";
         exit;
     }
 
-    if (mysqli_num_rows($check) > 0) {
+    if ($check->num_rows > 0) {
         echo "<script>alert('Student number already exists.'); window.history.back();</script>";
         exit;
     }
+    $stmt->close();
 
-    $insert = mysqli_query($connect, "INSERT INTO user 
+    $insert_stmt = $connect->prepare("INSERT INTO user 
         (stud_name, stud_num, stud_pass, stud_tel, stud_email, course_code, faculty) 
         VALUES 
-        ('$student_name', '$student_number', '$password', '$student_tel', '$student_email', '$course_code', '$faculty')");
+        (?, ?, ?, ?, ?, ?, ?)");
+    $insert_stmt->bind_param("sssssss", $student_name, $student_number, $password, $student_tel, $student_email, $course_code, $faculty);
+    $insert = $insert_stmt->execute();
 
     if ($insert) {
         echo "<script>alert('Registration successful. Redirecting to login...'); window.location.href = 'login.php';</script>";
     } else {
-        echo "<script>alert('Error inserting data: " . mysqli_error($connect) . "'); window.history.back();</script>";
+        echo "<script>alert('Error inserting data: " . $connect->error . "'); window.history.back();</script>";
     }
+    $insert_stmt->close();
 }
 ?>
 

@@ -22,8 +22,11 @@ if (isset($_POST["submit"])) {
     }
 
     if ($role == "student") {
-        $query = mysqli_query($connect, "SELECT * FROM user WHERE stud_num = '$user_number' AND stud_pass = '$password'");
-        if (mysqli_num_rows($query) == 1) {
+        $stmt = $connect->prepare("SELECT * FROM user WHERE stud_num = ? AND stud_pass = ?");
+        $stmt->bind_param("ss", $user_number, $password);
+        $stmt->execute();
+        $query = $stmt->get_result();
+        if ($query->num_rows == 1) {
             $_SESSION['user_number'] = $user_number;
             $_SESSION['role'] = "student";
             echo "<script>
@@ -38,10 +41,14 @@ if (isset($_POST["submit"])) {
                 });
             </script>";
         }
+        $stmt->close();
     } elseif ($role == "admin") {
-        $query = mysqli_query($connect, "SELECT * FROM admin WHERE staff_num = '$user_number' AND staff_password = '$password'");
-        if (mysqli_num_rows($query) == 1) {
-            $row = mysqli_fetch_assoc($query);
+        $stmt = $connect->prepare("SELECT * FROM admin WHERE staff_num = ? AND staff_password = ?");
+        $stmt->bind_param("ss", $user_number, $password);
+        $stmt->execute();
+        $query = $stmt->get_result();
+        if ($query->num_rows == 1) {
+            $row = $query->fetch_assoc();
             $_SESSION['user_number'] = $user_number;
             $_SESSION['staff_name'] = $row['staff_name'];
             $_SESSION['role'] = "admin";
@@ -50,6 +57,7 @@ if (isset($_POST["submit"])) {
                     showSuccessAlert('Welcome back, " . $row['staff_name'] . "! Redirecting to admin dashboard...', 'admin_dashboard.php');
                 });
             </script>";
+            $stmt->close();
         } else {
             echo "<script>
                 document.addEventListener('DOMContentLoaded', function() {

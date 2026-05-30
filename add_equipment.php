@@ -29,11 +29,16 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     }
 
     // Check for duplicate name
-    $check = mysqli_query($connect, "SELECT * FROM equipment WHERE name = '$name'");
-    if (mysqli_num_rows($check) > 0) {
+    $stmt = $connect->prepare("SELECT * FROM equipment WHERE name = ?");
+    $stmt->bind_param("s", $name);
+    $stmt->execute();
+    $check = $stmt->get_result();
+    if ($check->num_rows > 0) {
         echo "<script>alert('Equipment name already exists.'); window.history.back();</script>";
+        $stmt->close();
         exit;
     }
+    $stmt->close();
 
     // Handle picture upload if exists
     $picturePath = null;

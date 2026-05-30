@@ -28,27 +28,34 @@ if (isset($_POST["submit"])) {
     }
 
     // Check if staff number already exists
-    $check = mysqli_query($connect, "SELECT * FROM admin WHERE staff_num = '$staff_num'");
+    $stmt = $connect->prepare("SELECT * FROM admin WHERE staff_num = ?");
+    $stmt->bind_param("s", $staff_num);
+    $stmt->execute();
+    $check = $stmt->get_result();
 
     if (!$check) {
-        echo "<script>alert('Query error: " . mysqli_error($connect) . "'); window.history.back();</script>";
+        echo "<script>alert('Query error: " . $connect->error . "'); window.history.back();</script>";
         exit;
     }
 
-    if (mysqli_num_rows($check) > 0) {
+    if ($check->num_rows > 0) {
         echo "<script>alert('Staff number already exists.'); window.history.back();</script>";
         exit;
     }
+    $stmt->close();
 
     // Insert into database
-    $insert = mysqli_query($connect, "INSERT INTO admin (staff_name, staff_num, staff_password, staff_tel, staff_email) 
-        VALUES ('$staff_name_form', '$staff_num', '$staff_password', '$staff_tel', '$staff_email')");
+    $insert_stmt = $connect->prepare("INSERT INTO admin (staff_name, staff_num, staff_password, staff_tel, staff_email) 
+        VALUES (?, ?, ?, ?, ?)");
+    $insert_stmt->bind_param("sssss", $staff_name_form, $staff_num, $staff_password, $staff_tel, $staff_email);
+    $insert = $insert_stmt->execute();
 
     if ($insert) {
         echo "<script>alert('Staff registration successful. Redirecting to dashboard...'); window.location.href = 'admin_dashboard.php';</script>";
     } else {
-        echo "<script>alert('Error inserting data: " . mysqli_error($connect) . "'); window.history.back();</script>";
+        echo "<script>alert('Error inserting data: " . $connect->error . "'); window.history.back();</script>";
     }
+    $insert_stmt->close();
 }
 ?>
 

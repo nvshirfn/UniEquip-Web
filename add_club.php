@@ -23,17 +23,23 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
         $error_message = "Please fill in all fields.";
     } else {
         // Check for duplicate club name
-        $check = mysqli_query($connect, "SELECT * FROM club WHERE club_name = '$club_name'");
-        if (mysqli_num_rows($check) > 0) {
+        $stmt = $connect->prepare("SELECT * FROM club WHERE club_name = ?");
+        $stmt->bind_param("s", $club_name);
+        $stmt->execute();
+        $check = $stmt->get_result();
+        if ($check->num_rows > 0) {
             $error_message = "Club name already exists. Please choose a different name.";
+            $stmt->close();
         } else {
-          $insert = "INSERT INTO club (club_name, type, adv_name, adv_tel, adv_email, adv_num, status) 
-           VALUES ('$club_name', '$type', '$adv_name', '$adv_tel', '$adv_email', '$adv_num', 'active')";
-
-            if (mysqli_query($connect, $insert)) {
+            $stmt->close();
+            $insert_stmt = $connect->prepare("INSERT INTO club (club_name, type, adv_name, adv_tel, adv_email, adv_num, status) 
+               VALUES (?, ?, ?, ?, ?, ?, 'active')");
+            $insert_stmt->bind_param("ssssss", $club_name, $type, $adv_name, $adv_tel, $adv_email, $adv_num);
+            if ($insert_stmt->execute()) {
                 $success_message = "Club added successfully!";
                 // Clear form data on success
                 $club_name = $type = $adv_name = $adv_tel = $adv_email = $adv_num = '';
+                $insert_stmt->close();
             } else {
                 $error_message = "Failed to add club. Please try again.";
             }
