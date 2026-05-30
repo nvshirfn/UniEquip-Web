@@ -91,48 +91,190 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
     <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
     <link href="style.css" rel="stylesheet">
     <style>
-        /* Edit Club Form Styles */
+        :root {
+            --primary-color: #6366f1;
+            --secondary-color: #8b5cf6;
+            --success-color: #10b981;
+            --error-color: #ef4444;
+            --warning-color: #f59e0b;
+            --bg-primary: #ffffff;
+            --bg-secondary: #f8fafc;
+            --bg-card: #ffffff;
+            --border-color: #e2e8f0;
+            --text-primary: #1e293b;
+            --text-secondary: #64748b;
+            --shadow-sm: 0 1px 2px 0 rgb(0 0 0 / 0.05);
+            --shadow-md: 0 4px 6px -1px rgb(0 0 0 / 0.1);
+            --shadow-lg: 0 10px 15px -3px rgb(0 0 0 / 0.1);
+            --shadow-xl: 0 20px 25px -5px rgb(0 0 0 / 0.1);
+            --radius-sm: 6px;
+            --radius-md: 8px;
+            --radius-lg: 12px;
+            --radius-xl: 16px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            background: linear-gradient(135deg, #f3f4f6 0%, #e5e7eb 100%);
+            min-height: 100vh;
+            color: var(--text-primary);
+        }
+
+        .page-container {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .main-content-full {
+            flex: 1;
+            padding: 0;
+        }
+
+        /* Top Header */
+        .top-header {
+            background: white;
+            padding: 24px 32px;
+            border-bottom: 1px solid var(--border-color);
+            box-shadow: var(--shadow-sm);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .header-left {
+            flex: 1;
+        }
+
+        .breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-size: 14px;
+            color: var(--text-secondary);
+        }
+
+        .breadcrumb i {
+            color: var(--primary-color);
+            font-size: 16px;
+        }
+
+        .breadcrumb-separator {
+            color: var(--border-color);
+            margin: 0 4px;
+        }
+
+        .breadcrumb-item {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+
+        .breadcrumb a {
+            color: var(--primary-color);
+            text-decoration: none;
+            transition: color 0.3s ease;
+        }
+
+        .breadcrumb a:hover {
+            color: #4f46e5;
+        }
+
+        /* Content Area */
+        .content-area {
+            padding: 40px 32px;
+            flex: 1;
+        }
+
+        /* Edit Container */
         .edit-container {
             max-width: 700px;
             margin: 0 auto;
+            animation: slideUp 0.5s ease;
+        }
+
+        @keyframes slideUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
         }
 
         .edit-card {
             background-color: var(--bg-card);
             border: 1px solid var(--border-color);
             border-radius: var(--radius-xl);
-            padding: 32px;
-            box-shadow: var(--shadow-md);
+            padding: 40px;
+            box-shadow: var(--shadow-lg);
+            transition: all 0.3s ease;
         }
 
+        .edit-card:hover {
+            box-shadow: var(--shadow-xl);
+            border-color: #cbd5e1;
+        }
+
+        /* Header Section */
         .edit-header {
             text-align: center;
-            margin-bottom: 32px;
+            margin-bottom: 40px;
+            padding-bottom: 24px;
+            border-bottom: 2px solid var(--bg-secondary);
         }
 
         .edit-icon {
-            width: 64px;
-            height: 64px;
+            width: 80px;
+            height: 80px;
             background: linear-gradient(135deg, var(--primary-color), #4338ca);
             border-radius: var(--radius-xl);
             display: flex;
             align-items: center;
             justify-content: center;
-            margin: 0 auto 16px;
+            margin: 0 auto 20px;
             color: white;
-            font-size: 24px;
+            font-size: 32px;
+            box-shadow: var(--shadow-md);
+            animation: bounceIn 0.6s ease;
+        }
+
+        @keyframes bounceIn {
+            0% {
+                transform: scale(0.8);
+                opacity: 0;
+            }
+            50% {
+                transform: scale(1.05);
+            }
+            100% {
+                transform: scale(1);
+                opacity: 1;
+            }
         }
 
         .edit-title {
-            font-size: 24px;
-            font-weight: 600;
+            font-size: 28px;
+            font-weight: 700;
             color: var(--text-primary);
             margin-bottom: 8px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
         }
 
         .edit-subtitle {
             font-size: 14px;
             color: var(--text-secondary);
+            font-weight: 500;
         }
 
         /* Alert Messages */
@@ -141,69 +283,111 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             border-radius: var(--radius-lg);
             margin-bottom: 24px;
             display: flex;
-            align-items: center;
+            align-items: flex-start;
             gap: 12px;
             font-weight: 500;
+            animation: slideDown 0.3s ease;
+        }
+
+        @keyframes slideDown {
+            from {
+                opacity: 0;
+                transform: translateY(-10px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        .alert i {
+            font-size: 18px;
+            margin-top: 2px;
+            flex-shrink: 0;
         }
 
         .alert-success {
-            background-color: rgb(16 185 129 / 0.1);
-            border: 1px solid rgb(16 185 129 / 0.3);
-            color: #10b981;
+            background: linear-gradient(135deg, rgb(16 185 129 / 0.1), rgb(5 150 105 / 0.05));
+            border: 1.5px solid rgb(16 185 129 / 0.3);
+            color: #059669;
+            border-radius: var(--radius-lg);
         }
 
         .alert-error {
-            background-color: rgb(239 68 68 / 0.1);
-            border: 1px solid rgb(239 68 68 / 0.3);
-            color: #ef4444;
+            background: linear-gradient(135deg, rgb(239 68 68 / 0.1), rgb(220 38 38 / 0.05));
+            border: 1.5px solid rgb(239 68 68 / 0.3);
+            color: #dc2626;
+            border-radius: var(--radius-lg);
         }
 
+        /* Form Styling */
         .form-group {
-            margin-bottom: 24px;
+            margin-bottom: 28px;
         }
 
         .form-label {
             display: block;
-            margin-bottom: 8px;
-            font-weight: 500;
+            margin-bottom: 10px;
+            font-weight: 600;
             color: var(--text-primary);
+            font-size: 14px;
+            letter-spacing: 0.3px;
+        }
+
+        .form-label i {
+            margin-right: 6px;
+            color: var(--primary-color);
         }
 
         .form-input,
         .form-select {
             width: 100%;
             padding: 12px 16px;
-            border: 1px solid var(--border-color);
+            border: 2px solid var(--border-color);
             border-radius: var(--radius-md);
             font-size: 14px;
             transition: all 0.3s ease;
-            background-color: var(--bg-input);
+            background-color: var(--bg-secondary);
             color: var(--text-primary);
             font-family: inherit;
+        }
+
+        .form-input::placeholder {
+            color: var(--text-secondary);
+        }
+
+        .form-input:hover,
+        .form-select:hover {
+            border-color: #bfdbfe;
+            background-color: var(--bg-primary);
         }
 
         .form-input:focus,
         .form-select:focus {
             outline: none;
             border-color: var(--primary-color);
-            box-shadow: 0 0 0 3px rgb(99 102 241 / 0.1);
+            background-color: var(--bg-primary);
+            box-shadow: 0 0 0 4px rgb(99 102 241 / 0.1), 0 0 0 8px rgb(99 102 241 / 0.05);
         }
 
         .form-row {
             display: grid;
             grid-template-columns: 1fr 1fr;
-            gap: 16px;
+            gap: 20px;
         }
 
+        /* Buttons */
         .form-actions {
             display: flex;
-            gap: 12px;
+            gap: 16px;
             justify-content: center;
-            margin-top: 32px;
+            margin-top: 40px;
+            padding-top: 24px;
+            border-top: 2px solid var(--bg-secondary);
         }
 
         .btn {
-            padding: 12px 24px;
+            padding: 12px 28px;
             border-radius: var(--radius-md);
             font-weight: 600;
             border: none;
@@ -213,36 +397,109 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
             display: inline-flex;
             align-items: center;
             gap: 8px;
+            text-decoration: none;
+            letter-spacing: 0.3px;
         }
 
         .btn-primary {
-            background-color: var(--primary-color);
+            background: linear-gradient(135deg, var(--primary-color), #4338ca);
             color: white;
+            box-shadow: var(--shadow-md);
         }
 
         .btn-primary:hover {
-            background-color: #4f46e5;
             transform: translateY(-2px);
-            box-shadow: var(--shadow-lg);
+            box-shadow: 0 12px 24px rgb(99 102 241 / 0.3);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
         }
 
         .btn-secondary {
             background-color: var(--bg-secondary);
             color: var(--text-primary);
-            border: 1px solid var(--border-color);
+            border: 2px solid var(--border-color);
         }
 
         .btn-secondary:hover {
             background-color: var(--bg-primary);
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+            transform: translateY(-2px);
         }
 
-        @media (max-width: 640px) {
+        .btn i {
+            font-size: 16px;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .content-area {
+                padding: 24px 16px;
+            }
+
+            .top-header {
+                padding: 16px 20px;
+                flex-direction: column;
+                gap: 12px;
+            }
+
+            .edit-card {
+                padding: 24px;
+            }
+
             .form-row {
                 grid-template-columns: 1fr;
+                gap: 16px;
+            }
+
+            .form-actions {
+                flex-direction: column;
+            }
+
+            .btn {
+                width: 100%;
+                justify-content: center;
+            }
+
+            .edit-title {
+                font-size: 24px;
+            }
+
+            .edit-icon {
+                width: 64px;
+                height: 64px;
+                font-size: 28px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .edit-container {
+                margin: 0;
             }
 
             .edit-card {
                 padding: 20px;
+                border-radius: var(--radius-lg);
+            }
+
+            .edit-header {
+                margin-bottom: 24px;
+                padding-bottom: 16px;
+            }
+
+            .form-group {
+                margin-bottom: 20px;
+            }
+
+            .form-actions {
+                margin-top: 24px;
+                padding-top: 16px;
+            }
+
+            .breadcrumb {
+                font-size: 12px;
             }
         }
     </style>
@@ -293,13 +550,13 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                         <?php if ($club_data): ?>
                             <form method="POST" action="">
                                 <div class="form-group">
-                                    <label class="form-label">Club Name</label>
-                                    <input type="text" name="club_name" class="form-input" value="<?= htmlspecialchars($club_data['club_name']) ?>" required>
+                                    <label class="form-label"><i class="fas fa-tag"></i>Club Name</label>
+                                    <input type="text" name="club_name" class="form-input" placeholder="Enter club name" value="<?= htmlspecialchars($club_data['club_name']) ?>" required>
                                 </div>
 
                                 <div class="form-row">
                                     <div class="form-group">
-                                        <label class="form-label">Type</label>
+                                        <label class="form-label"><i class="fas fa-layer-group"></i>Type</label>
                                         <select name="type" class="form-select" required>
                                             <option value="">-- Select Type --</option>
                                             <option value="Open" <?= $club_data['type'] === 'Open' ? 'selected' : '' ?>>Open</option>
@@ -307,7 +564,7 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                         </select>
                                     </div>
                                     <div class="form-group">
-                                        <label class="form-label">Status</label>
+                                        <label class="form-label"><i class="fas fa-check-square"></i>Status</label>
                                         <select name="status" class="form-select" required>
                                             <option value="">-- Select Status --</option>
                                             <option value="active" <?= $club_data['status'] === 'active' ? 'selected' : '' ?>>Active</option>
@@ -317,24 +574,24 @@ if ($_SERVER["REQUEST_METHOD"] == "POST") {
                                 </div>
 
                                 <div class="form-group">
-                                    <label class="form-label">Advisor Name</label>
-                                    <input type="text" name="adv_name" class="form-input" value="<?= htmlspecialchars($club_data['adv_name']) ?>" required>
+                                    <label class="form-label"><i class="fas fa-user-tie"></i>Advisor Name</label>
+                                    <input type="text" name="adv_name" class="form-input" placeholder="Enter advisor name" value="<?= htmlspecialchars($club_data['adv_name']) ?>" required>
                                 </div>
 
                                 <div class="form-row">
                                     <div class="form-group">
-                                        <label class="form-label">Advisor Phone</label>
-                                        <input type="tel" name="adv_tel" class="form-input" value="<?= htmlspecialchars($club_data['adv_tel']) ?>" required>
+                                        <label class="form-label"><i class="fas fa-phone"></i>Advisor Phone</label>
+                                        <input type="tel" name="adv_tel" class="form-input" placeholder="Enter phone number" value="<?= htmlspecialchars($club_data['adv_tel']) ?>" required>
                                     </div>
                                     <div class="form-group">
-                                        <label class="form-label">Advisor Email</label>
-                                        <input type="email" name="adv_email" class="form-input" value="<?= htmlspecialchars($club_data['adv_email']) ?>" required>
+                                        <label class="form-label"><i class="fas fa-envelope"></i>Advisor Email</label>
+                                        <input type="email" name="adv_email" class="form-input" placeholder="Enter email address" value="<?= htmlspecialchars($club_data['adv_email']) ?>" required>
                                     </div>
                                 </div>
 
                                 <div class="form-group">
-                                    <label class="form-label">Advisor Staff Number</label>
-                                    <input type="text" name="adv_num" class="form-input" value="<?= htmlspecialchars($club_data['adv_num']) ?>" required>
+                                    <label class="form-label"><i class="fas fa-id-card"></i>Advisor Staff Number</label>
+                                    <input type="text" name="adv_num" class="form-input" placeholder="Enter staff number" value="<?= htmlspecialchars($club_data['adv_num']) ?>" required>
                                 </div>
 
                                 <div class="form-actions">
