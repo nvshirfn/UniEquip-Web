@@ -17,24 +17,28 @@ $filter_status = isset($_GET['status']) ? $_GET['status'] : '';
 $query = "
     SELECT 
         b.id_booking, b.event_name, b.status, b.start_date, b.end_date, 
-        b.club_name, b.stud_num, b.staff_num,
-        u.stud_name,
-        s.staff_name AS processed_by
+        b.club_name, b.stud_num, b.return_date,
+        u.stud_name
     FROM booking b
     JOIN user u ON b.stud_num = u.stud_num
-    LEFT JOIN admin s ON b.staff_num = s.staff_num
 ";
 
 // Filter by status
 if (!empty($filter_status)) {
     $query .= " WHERE b.status = ? ORDER BY b.start_date ASC";
     $stmt = $connect->prepare($query);
+    if (!$stmt) {
+        die("Query error: " . $connect->error);
+    }
     $stmt->bind_param("s", $filter_status);
     $stmt->execute();
     $result = $stmt->get_result();
 } else {
-    $query .= " ORDER BY b.status = 'pending' DESC, b.start_date ASC";
+    $query .= " ORDER BY CASE WHEN b.status = 'pending' THEN 0 ELSE 1 END, b.start_date ASC";
     $result = $connect->query($query);
+    if (!$result) {
+        die("Query error: " . $connect->error);
+    }
 }
 
 $statuses = ["pending", "approved", "rejected"];

@@ -94,8 +94,11 @@ if ($_SERVER["REQUEST_METHOD"] === "POST") {
             $message = "Equipment availability conflict detected. Cannot approve booking.";
         } else {
             // No conflict, update status
-               $stmt = $connect->prepare("UPDATE booking SET status = ?, staff_num = ? WHERE id_booking = ?");
-$stmt->bind_param("sii", $new_status, $_SESSION['user_number'], $id_booking);
+            $stmt = $connect->prepare("UPDATE booking SET status = ? WHERE id_booking = ?");
+            if (!$stmt) {
+                die("Query error: " . $connect->error);
+            }
+            $stmt->bind_param("si", $new_status, $id_booking);
             
             if ($stmt->execute()) {
                 $message_type = "success";
