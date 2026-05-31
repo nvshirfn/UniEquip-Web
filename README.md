@@ -6,6 +6,20 @@ UniEquip Web is a system designed to digitize and manage university equipment in
 
 This project focuses on **system design, architecture, and database modeling**, ensuring scalability and efficient workflow management.
 
+--- 
+
+## 🌐 Live Demo
+**Try it now:** [https://uniequip.kesug.com](https://uniequip.kesug.com)
+
+### Test Credentials:
+- **Student Login:** 
+  - Username: `S001`
+  - Password: `password123`
+
+- **Admin Login:**
+  - Username: `A001`
+  - Password: `admin123`
+
 ---
 
 ## 🧠 Problem Statement
